@@ -67,6 +67,9 @@ describe('agent-models catalog', () => {
     expect(getPreferredModels('cursor-agent').planModel).toBe('claude-sonnet-5-5-high');
     expect(isModelInCatalog('cursor-agent', 'claude-sonnet-4.6')).toBe(false);
     expect(isModelInCatalog('cursor-agent', 'claude-sonnet-5-5-high')).toBe(true);
+    for (const id of ['gpt-6.2-sol-high', 'gpt-6.2-astra-high', 'claude-fable-5-2-high', 'gemini-4-carbon-high']) {
+      expect(isModelInCatalog('cursor-agent', id)).toBe(true);
+    }
     const cursorPlan = AGENT_MODEL_CATALOG['cursor-agent'].find(
       (e) => e.id === 'claude-sonnet-5-5-high',
     );
@@ -88,6 +91,8 @@ describe('agent-models catalog', () => {
   });
 
   it('claude backend uses hyphenated Claude Code CLI IDs', () => {
+    expect(isModelInCatalog('claude', 'claude-fable-5-2')).toBe(true);
+    expect(isModelInCatalog('claude', 'claude-mythos-5-2')).toBe(true);
     expect(getPreferredModels('claude')).toEqual({
       planModel: 'claude-opus-5-5',
       devModel: 'claude-sonnet-5-5',
@@ -99,12 +104,14 @@ describe('agent-models catalog', () => {
   });
 
   it('copilot keeps dotted Anthropic IDs separate from Claude CLI', () => {
-    expect(AGENT_MODEL_CATALOG.copilot.length).toBe(19);
+    expect(AGENT_MODEL_CATALOG.copilot.length).toBe(22);
     expect(isModelInCatalog('copilot', 'claude-sonnet-4.6')).toBe(false);
     expect(isModelInCatalog('copilot', 'claude-sonnet-4-6')).toBe(false);
     expect(isModelInCatalog('copilot', 'claude-sonnet-5')).toBe(true);
-    expect(isModelInCatalog('copilot', 'gpt-6-astra')).toBe(true);
-    expect(isModelInCatalog('copilot', 'claude-fable-5.1')).toBe(true);
+    expect(isModelInCatalog('copilot', 'gpt-6.2-astra')).toBe(true);
+    expect(isModelInCatalog('copilot', 'claude-fable-5.2')).toBe(true);
+    expect(isModelInCatalog('copilot', 'gemini-4-carbon')).toBe(true);
+    expect(AGENT_MODEL_CATALOG.copilot.find((m) => m.id === 'claude-opus-5.5')?.multiplier).toBe('10x');
     expect(isModelInCatalog('copilot', 'gpt-6.1-sol')).toBe(true);
     expect(isModelInCatalog('copilot', 'claude-sonnet-5.5')).toBe(true);
     expect(isModelInCatalog('copilot', 'claude-opus-4.5')).toBe(false);
@@ -141,6 +148,9 @@ describe('agent-models catalog', () => {
     expect(normalizeModelId('gemini', 'gemini-2.0-auto')).toBe('gemini-3-pro-preview');
     expect(normalizeModelId('copilot', 'claude-opus-4.5')).toBe('claude-opus-5');
     expect(normalizeModelId('copilot', 'mai-code-1-flash-picker')).toBe('mai-code-1.1-flash');
+    expect(normalizeModelId('copilot', 'claude-fable-5.1')).toBe('claude-fable-5.2');
+    expect(normalizeModelId('copilot', 'gpt-6-astra')).toBe('gpt-6.2-astra');
+    expect(normalizeModelId('copilot', 'claude-opus-4.8')).toBe('claude-opus-5.5');
   });
 
   it('formatModelOptionLabel uses (id) Model -- recommendation', () => {
