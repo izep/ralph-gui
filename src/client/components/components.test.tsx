@@ -351,6 +351,7 @@ describe("ControlPanel", () => {
         onSaveSettings={noop}
         onSaveEpic={noop}
         onSavePrompt={noop}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={noopResult}
         onRefreshBacklog={noopResult}
         onSetEpicFile={noopContent}
@@ -394,6 +395,7 @@ describe("ControlPanel", () => {
         onSaveSettings={noop}
         onSaveEpic={noop}
         onSavePrompt={noop}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={noopResult}
         onRefreshBacklog={noopResult}
         onSetEpicFile={noopContent}
@@ -419,6 +421,7 @@ describe("ControlPanel", () => {
         onSaveSettings={noop}
         onSaveEpic={noop}
         onSavePrompt={noop}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={noopResult}
         onRefreshBacklog={noopResult}
         onSetEpicFile={noopContent}
@@ -454,6 +457,7 @@ describe("ControlPanel", () => {
         onSaveSettings={noop}
         onSaveEpic={noop}
         onSavePrompt={noop}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={noopResult}
         onRefreshBacklog={noopResult}
         onSetEpicFile={noopContent}
@@ -493,6 +497,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -520,6 +525,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -546,6 +552,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -570,6 +577,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -595,6 +603,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -620,6 +629,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -645,6 +655,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -670,6 +681,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -692,6 +704,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -716,6 +729,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -736,6 +750,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={async () => ({ ok: true, content: "" })}
@@ -762,6 +777,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={onSetEpicFile}
@@ -794,6 +810,7 @@ describe("ControlPanel", () => {
         onSaveSettings={async () => { }}
         onSaveEpic={async () => { }}
         onSavePrompt={async () => { }}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={async () => ({ ok: true })}
         onRefreshBacklog={async () => ({ ok: true })}
         onSetEpicFile={onSetEpicFile}
@@ -814,6 +831,53 @@ describe("ControlPanel", () => {
     // Click Create in dialog
     fireEvent.click(screen.getByText("Create"));
     await waitFor(() => expect(onCreateEpicFile).toHaveBeenCalledWith(defaultSettings.epicFile));
+  });
+
+  it("shows Reset to default for the active prompt", () => {
+    renderPanel();
+    fireEvent.click(screen.getByRole("button", { name: /prompts/i }));
+    expect(screen.getByText("Reset to default")).toBeInTheDocument();
+    expect(screen.getByText("Reset to default")).not.toBeDisabled();
+  });
+
+  it("restores the active prompt after confirmation", async () => {
+    const onRestoreDefaultPrompt = async (name: string) => ({
+      ok: true,
+      content: `default ${name}`,
+    });
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(
+      <ControlPanel
+        settings={defaultSettings}
+        epic=""
+        prompts={{ "plan-prompt.md": "custom plan" }}
+        repoRoot="/test/repo"
+        readiness={readyState}
+        onSaveSettings={noop}
+        onSaveEpic={noop}
+        onSavePrompt={noop}
+        onRestoreDefaultPrompt={onRestoreDefaultPrompt}
+        onSetRepo={noopResult}
+        onRefreshBacklog={noopResult}
+        onSetEpicFile={noopContent}
+        onCreateEpicFile={noopContent}
+        onValidateDocker={noopDocker}
+        onMergeEpicWork={noopMerge}
+        isRunning={false}
+        onClose={() => { }}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: /prompts/i }));
+    fireEvent.click(screen.getByText("Reset to default"));
+    expect(confirm).toHaveBeenCalled();
+    expect(await screen.findByDisplayValue("default plan-prompt.md")).toBeInTheDocument();
+    confirm.mockRestore();
+  });
+
+  it("disables Reset to default when running", () => {
+    renderPanel(true);
+    fireEvent.click(screen.getByRole("button", { name: /prompts/i }));
+    expect(screen.getByText("Reset to default")).toBeDisabled();
   });
 });
 
@@ -1079,6 +1143,7 @@ describe("ControlPanel Phase 5: collapsible and dirty/save/reset UX", () => {
         onSaveSettings={overrideProps.onSaveSettings ?? noop}
         onSaveEpic={noop}
         onSavePrompt={noop}
+        onRestoreDefaultPrompt={async () => ({ ok: true, content: "" })}
         onSetRepo={noopResult}
         onRefreshBacklog={noopResult}
         onSetEpicFile={noopContent}

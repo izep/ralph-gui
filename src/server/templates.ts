@@ -15,6 +15,19 @@ export const DEV_PROMPT = readPrompt("dev-prompt.md");
 export const QA_PROMPT = readPrompt("qa-prompt.md");
 export const MEMORY_MD = readPrompt("memory-template.md");
 
+export const PROMPT_FILES = ["plan-prompt.md", "dev-prompt.md", "qa-prompt.md"] as const;
+export type PromptFile = (typeof PROMPT_FILES)[number];
+
+export const DEFAULT_PROMPTS: Record<PromptFile, string> = {
+  "plan-prompt.md": PLAN_PROMPT,
+  "dev-prompt.md": DEV_PROMPT,
+  "qa-prompt.md": QA_PROMPT,
+};
+
+export function isPromptFile(name: string): name is PromptFile {
+  return (PROMPT_FILES as readonly string[]).includes(name);
+}
+
 export const DEFAULT_EPIC = `# Current Epic
 
 Describe the current epic Ralph should deliver.

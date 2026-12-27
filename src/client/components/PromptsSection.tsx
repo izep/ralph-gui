@@ -17,6 +17,9 @@ export function PromptsSection({
   promptDirty,
   onSavePrompt,
   onResetPrompt,
+  onRestoreDefaultPrompt,
+  isRunning,
+  promptRestored,
   suppressHeader,
 }: {
   repoLocked: boolean;
@@ -27,6 +30,9 @@ export function PromptsSection({
   promptDirty?: boolean;
   onSavePrompt: () => void;
   onResetPrompt?: () => void;
+  onRestoreDefaultPrompt?: () => void;
+  isRunning?: boolean;
+  promptRestored?: boolean;
   suppressHeader?: boolean;
 }) {
   return (
@@ -38,7 +44,7 @@ export function PromptsSection({
       <fieldset className="cp-fieldset" disabled={repoLocked}>
         <p className="cp-hint">
           Edit the prompts used for each loop phase. Saved to the target repo's ralph/ folder.
-          Changes apply on the next iteration.
+          Changes apply on the next iteration. Reset to default restores the built-in prompt.
         </p>
         <div className="cp-tabs">
           {PROMPT_NAMES.map((p) => (
@@ -66,6 +72,14 @@ export function PromptsSection({
             type="button"
           >
             Reset
+          </button>
+          <button
+            className="cp-btn cp-btn--secondary"
+            onClick={onRestoreDefaultPrompt}
+            disabled={isRunning}
+            type="button"
+          >
+            {promptRestored ? "Reset!" : "Reset to default"}
           </button>
           <button
             className="cp-btn"

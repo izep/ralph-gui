@@ -29,9 +29,10 @@ import path from "path";
 import { constants } from "fs";
 import { RalphLoop } from "./ralph-loop.js";
 import type { LoopCallbacks } from "./ralph-loop.js";
-import { DEFAULT_SETTINGS } from "./templates.js";
+import { DEFAULT_SETTINGS, PLAN_PROMPT, DEV_PROMPT, QA_PROMPT } from "./templates.js";
 import { timeoutMinutesToMs } from "./settings-manager.js";
 import type { LLMCallOpts } from "./llm-caller.js";
+import { readFileSync } from "fs";
 
 function makeCallbacks(): LoopCallbacks & {
   logs: string[];
@@ -123,6 +124,56 @@ describe("RalphLoop.bootstrap", () => {
 
     const content = await readFile(path.join(ralphDir, "epic.md"), "utf-8");
     expect(content).toBe("Custom epic");
+  });
+
+  it("writes Ponytail default prompts for a new repo", async () => {
+    const cb = makeCallbacks();
+    const loop = new RalphLoop(tmpDir, cb);
+    await loop.bootstrap();
+
+    const ralphDir = path.join(tmpDir, "ralph");
+    const plan = await readFile(path.join(ralphDir, "plan-prompt.md"), "utf-8");
+    const dev = await readFile(path.join(ralphDir, "dev-prompt.md"), "utf-8");
+    const qa = await readFile(path.join(ralphDir, "qa-prompt.md"), "utf-8");
+
+    expect(plan).toBe(PLAN_PROMPT);
+    expect(dev).toBe(DEV_PROMPT);
+    expect(qa).toBe(QA_PROMPT);
+    expect(plan).toContain("Ponytail full");
+    expect(plan).toContain("<status>complete</status>");
+    expect(dev).toContain("Ponytail full");
+    expect(dev).toContain("<status>done</status>");
+    expect(qa).toContain("Ponytail");
+    expect(qa).toContain("<status>verified</status>");
+  });
+});
+
+describe("RalphLoop.resetPrompt", () => {
+  it("restores a customized prompt to the built-in default", async () => {
+    const cb = makeCallbacks();
+    const loop = new RalphLoop(tmpDir, cb);
+    await loop.bootstrap();
+    await loop.writeRalphFile("dev-prompt.md", "custom dev prompt");
+
+    const content = await loop.resetPrompt("dev-prompt.md");
+    expect(content).toBe(DEV_PROMPT);
+    expect(await loop.readRalphFile("dev-prompt.md")).toBe(DEV_PROMPT);
+  });
+
+  it("rejects an unknown prompt name", async () => {
+    const cb = makeCallbacks();
+    const loop = new RalphLoop(tmpDir, cb);
+    await loop.bootstrap();
+    await expect(loop.resetPrompt("memory.md")).rejects.toThrow("Invalid prompt name");
+  });
+});
+
+describe("default prompt copies", () => {
+  it("keeps this repo's ralph prompt files aligned with the templates", () => {
+    const root = path.resolve(import.meta.dirname, "../..");
+    expect(readFileSync(path.join(root, "ralph/plan-prompt.md"), "utf-8")).toBe(PLAN_PROMPT);
+    expect(readFileSync(path.join(root, "ralph/dev-prompt.md"), "utf-8")).toBe(DEV_PROMPT);
+    expect(readFileSync(path.join(root, "ralph/qa-prompt.md"), "utf-8")).toBe(QA_PROMPT);
   });
 });
 

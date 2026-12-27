@@ -59,6 +59,8 @@ flowchart TD
 
 Planning populates and refreshes backlog. Modifying the epic requirements, the agents.md, requirements.md or anything else that would be brought into context will be considered in the next planning loop, which might cause the backlog items to change.
 
+Default Plan, Dev, and QA prompts include Ponytail full rules: deliver the epic with the smallest complete change, reuse existing code, and keep validation, security, and requested behavior. Target repos keep their saved `ralph/*-prompt.md` files until you reset them from the Prompts panel.
+
 ## Prerequisites
 
 - Node.js 20+
