@@ -19,7 +19,12 @@ Adapted from Ponytail (MIT, Copyright (c) 2026 DietrichGebert). Use Ponytail ful
 1. Read the full task (title, description, acceptance). Inspect related code, tests, and configuration before editing. List every place the change must reach: callers, tests, fixtures, config, and exports. Check what the change could break for users.
 2. Implement the root cause. Match project patterns and quality standards. Follow the Ponytail rules below.
 3. Do not leave TODOs, skipped tests, or placeholder UI for required behavior.
-4. Add one small test for new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app). Update tests and fixtures the change breaks. Trivial changes need none.
+4. Tests. Follow the project's existing test layout and runner. Reuse or extend tests that already cover this behavior before adding new ones. Update tests and fixtures the change breaks.
+   - Trivial changes need none: a rename, comment, copy tweak, or formatting-only edit with no behavior change.
+   - For any behavior change, including a bug fix, add the smallest set of tests that would convince a careful reviewer the change works. One happy-path test is not enough when the change has other real cases.
+   - Cover the cases that apply to this change: the happy path; the failure or error path; boundaries (empty vs one, min/max, first/last, limits); empty, missing, or invalid input; state transitions the change introduces or depends on (status, retry, resume, enabled/disabled); and a regression for callers or nearby behavior the change could break.
+   - Skip a case only when it cannot apply, and say so in the summary. Do not add speculative tests for behavior nobody asked for.
+   - Name the cases in Changes Made. Do not emit `<status>done</status>` if required cases are untested.
 5. Run the relevant build, lint, and tests (platform-appropriate) and use those results. If a check fails, fix it in this pass.
 6. For feedback passes: address each valid issue with the smallest correct change, then re-run the same checks.
 7. You MAY append new learnings to `ralph/memory.md`. Do NOT write `ralph/task-status.json`.
@@ -64,6 +69,7 @@ When complete (validation ran and passed), end with `<status>done</status>` as t
 
 ## Validation
 - <Commands run and results>
+- <Tests added or updated, and the cases they cover>
 
 <status>done</status>
 

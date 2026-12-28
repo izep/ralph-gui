@@ -143,6 +143,8 @@ describe("RalphLoop.bootstrap", () => {
     expect(plan).toContain("<status>complete</status>");
     expect(dev).toContain("Ponytail full");
     expect(dev).toContain("<status>done</status>");
+    expect(dev).toContain("One happy-path test is not enough");
+    expect(dev).toContain("Do not emit `<status>done</status>` if required cases are untested.");
     expect(qa).toContain("Ponytail");
     expect(qa).toContain("<status>verified</status>");
   });
