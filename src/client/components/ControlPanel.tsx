@@ -24,6 +24,7 @@ export function ControlPanel({
   onSaveSettings,
   onSaveEpic,
   onSavePrompt,
+  onRestoreDefaultPrompt,
   onSetRepo,
   onRefreshBacklog,
   onSetEpicFile,
@@ -42,6 +43,7 @@ export function ControlPanel({
   onSaveSettings: (s: Settings) => Promise<void>;
   onSaveEpic: (content: string) => Promise<void>;
   onSavePrompt: (name: string, content: string) => Promise<void>;
+  onRestoreDefaultPrompt: (name: string) => Promise<{ ok: boolean; content?: string; error?: string }>;
   onSetRepo: (path: string) => Promise<{ ok: boolean; error?: string }>;
   onRefreshBacklog: () => Promise<{ ok: boolean; error?: string }>;
   onSetEpicFile: (path: string) => Promise<{ ok: boolean; content?: string; notFound?: boolean }>;
@@ -57,6 +59,7 @@ export function ControlPanel({
   const [repoError, setRepoError] = useState("");
   const [activePrompt, setActivePrompt] = useState(DEFAULT_PROMPT_KEY);
   const [localPrompt, setLocalPrompt] = useState(prompts[DEFAULT_PROMPT_KEY] ?? "");
+  const [promptRestored, setPromptRestored] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const repoLocked = !readiness.repoConfigured;
   const settingsBaselineRef = useRef(settings);
@@ -207,6 +210,20 @@ export function ControlPanel({
     await onSavePrompt(activePrompt, localPrompt);
   }
 
+  async function handleRestoreDefaultPrompt() {
+    const label = activePrompt.replace("-prompt.md", "");
+    if (!window.confirm(`Reset the ${label} prompt to the built-in default? This replaces the saved file.`)) {
+      return;
+    }
+    const result = await onRestoreDefaultPrompt(activePrompt);
+    if (result.ok && typeof result.content === "string") {
+      setLocalPrompt(result.content);
+      promptBaselineRef.current = result.content;
+      setPromptRestored(true);
+      setTimeout(() => setPromptRestored(false), 2000);
+    }
+  }
+
   async function handleRefreshBacklog() {
     setRefreshing(true);
     try {
@@ -312,6 +329,9 @@ export function ControlPanel({
           promptDirty={promptDirty}
           onSavePrompt={handleSavePrompt}
           onResetPrompt={handleResetPrompt}
+          onRestoreDefaultPrompt={handleRestoreDefaultPrompt}
+          isRunning={isRunning}
+          promptRestored={promptRestored}
           suppressHeader
         />
       </CollapsibleSection>

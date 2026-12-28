@@ -213,6 +213,17 @@ export function useRalph() {
     setPrompts((prev) => ({ ...prev, [name]: content }));
   }, []);
 
+  const resetPrompt = useCallback(async (name: string) => {
+    const res = await fetch(`/api/prompts/${encodeURIComponent(name)}/reset`, {
+      method: "POST",
+    });
+    const data = await res.json();
+    if (data.ok && typeof data.content === "string") {
+      setPrompts((prev) => ({ ...prev, [name]: data.content }));
+    }
+    return data as { ok: boolean; content?: string; error?: string };
+  }, []);
+
   const refreshBacklog = useCallback(async () => {
     const res = await fetch("/api/backlog/refresh", { method: "POST" });
     return res.json();
@@ -264,6 +275,7 @@ export function useRalph() {
     saveEpic,
     setRepo,
     savePrompt,
+    resetPrompt,
     refreshBacklog,
     setEpicFile,
     createEpicFile,

@@ -221,6 +221,7 @@ export default function App() {
               onSaveSettings={ralph.saveSettings}
               onSaveEpic={ralph.saveEpic}
               onSavePrompt={ralph.savePrompt}
+              onRestoreDefaultPrompt={ralph.resetPrompt}
               onSetRepo={ralph.setRepo}
               onRefreshBacklog={ralph.refreshBacklog}
               onSetEpicFile={ralph.setEpicFile}
